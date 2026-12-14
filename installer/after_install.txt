@@ -1,0 +1,6 @@
+Falta um passo para ativar a extensão:
+1. Em chrome://extensions, ative o "Modo do desenvolvedor".
+2. Clique em "Carregar sem compactação".
+3. Escolha a pasta "extension" dentro da pasta de instalação
+   (padrão: C:\Program Files\PrinterSwitcher\extension).
+4. Feche e abra o Chrome de novo.

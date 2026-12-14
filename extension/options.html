@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Printer Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Automatic Printing Rules</h2>
+  <div id="statusMsg" class="status">Fetching installed printers from Windows...</div>
+
+  <h3>Default printer</h3>
+  <p class="hint">Used when no rule matches the active tab. Choose "None" to leave the Windows printer unchanged.</p>
+  <div class="form-group">
+    <select id="defaultPrinterSelect" disabled>
+      <option value="">Loading printers...</option>
+    </select>
+  </div>
+
+  <h3>Rules</h3>
+  <p class="hint">Rules are checked from top to bottom and the first match wins, so put more specific snippets first.</p>
+  <div class="form-group">
+    <input type="text" id="urlInput" placeholder="URL snippet (e.g., /invoice/print)">
+    <select id="printerSelect">
+      <option value="">Loading printers...</option>
+    </select>
+    <button id="addBtn">Add</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>If URL contains</th>
+        <th>Use printer</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="rulesList"></tbody>
+  </table>
+
+  <script src="js/options.js"></script>
+</body>
+</html>
