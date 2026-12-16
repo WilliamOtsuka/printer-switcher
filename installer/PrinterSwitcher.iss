@@ -5,10 +5,12 @@
 #define HostName "com.my_system.printer_switcher"
 
 [Setup]
-AppId={{B5C3E0A2-6B1F-4A52-9D1E-3F5A7C2E8D41}
+AppId={B5C3E0A2-6B1F-4A52-9D1E-3F5A7C2E8D41}
 AppName={#AppName}
 AppVersion=1.3
-DefaultDirName={commonpf}\PrinterSwitcher
+DisableDirPage=no
+UsePreviousAppDir=no
+DefaultDirName={sd}\PrinterSwitcher
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 ; Run in 64-bit mode on 64-bit Windows so HKLM\Software is the 64-bit registry view that Chrome reads.
@@ -23,15 +25,13 @@ UninstallDisplayName={#AppName}
 Name: "chromepolicy"; Description: "Make Chrome's print dialog use the Windows default printer (sets the Chrome policy PrintPreviewUseSystemDefaultPrinter; Chrome will show ""Managed by your organization"")"; GroupDescription: "Chrome settings:"
 
 [Files]
-Source: "..\host\run.bat"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\host\switch_printer.ps1"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\host\host_manifest.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\host\*"; DestDir: "{app}\host"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\extension\*"; DestDir: "{app}\extension"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Registry]
 ; Native messaging host registration (Chrome and Edge, all users). The manifest uses a path relative to itself.
-Root: HKLM; Subkey: "Software\Google\Chrome\NativeMessagingHosts\{#HostName}"; ValueType: string; ValueName: ""; ValueData: "{app}\host_manifest.json"; Flags: uninsdeletekey
-Root: HKLM; Subkey: "Software\Microsoft\Edge\NativeMessagingHosts\{#HostName}"; ValueType: string; ValueName: ""; ValueData: "{app}\host_manifest.json"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Google\Chrome\NativeMessagingHosts\{#HostName}"; ValueType: string; ValueName: ""; ValueData: "{app}\host\host_manifest.json"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Microsoft\Edge\NativeMessagingHosts\{#HostName}"; ValueType: string; ValueName: ""; ValueData: "{app}\host\host_manifest.json"; Flags: uninsdeletekey
 ; Chrome policy: print dialog starts on the system default printer.
 Root: HKLM; Subkey: "SOFTWARE\Policies\Google\Chrome"; ValueType: dword; ValueName: "PrintPreviewUseSystemDefaultPrinter"; ValueData: 1; Flags: uninsdeletevalue; Tasks: chromepolicy
 
@@ -39,4 +39,4 @@ Root: HKLM; Subkey: "SOFTWARE\Policies\Google\Chrome"; ValueType: dword; ValueNa
 InfoAfterFile=after_install.txt
 
 [Run]
-Filename: "{cmd}"; Parameters: "/c start chrome chrome://extensions"; Description: "Abrir chrome://extensions"; Flags: postinstall nowait skipifsilent runhidden
+Filename: "{cmd}"; Parameters: "/c start chrome chrome://extensions"; Description: "Abrir chrome://extensions"; Flags: postinstall nowait skipifsilent runhidden runasoriginaluser

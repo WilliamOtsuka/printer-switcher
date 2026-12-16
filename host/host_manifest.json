@@ -1,9 +1,9 @@
 {
   "name": "com.my_system.printer_switcher",
   "description": "Host for switching default Windows printer",
-  "path": "C:\\printer-switcher\\host\\run.bat",
+  "path": "..\\host\\run.bat",
   "type": "stdio",
   "allowed_origins": [
-    "chrome-extension://epjjffcakebccgpicddlacnnkhebphap/"
+    "chrome-extension:///"
   ]
 }
